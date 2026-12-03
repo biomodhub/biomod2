@@ -590,7 +590,7 @@ BIOMOD_Projection <- function(bm.mod,
   
   ## 2. Check proj.name -------------------------------------------------------
   .fun_testIfNULL("proj.name", proj.name)
-  dir.create(file.path(bm.mod@dir.name, bm.mod@sp.name, "proj_", proj.name), showWarnings = FALSE)
+  dir.create(file.path(bm.mod@dir.name, bm.mod@sp.name, paste0("proj_", proj.name)), showWarnings = FALSE)
   
   ## 3. Check new.env ---------------------------------------------------------
   .fun_testIfInherits("new.env", new.env, c("matrix", "data.frame", "Raster", "SpatRaster"))
