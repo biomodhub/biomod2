@@ -590,7 +590,7 @@ BIOMOD_Projection <- function(bm.mod,
   
   ## 2. Check proj.name -------------------------------------------------------
   .fun_testIfNULL("proj.name", proj.name)
-  dir.create(paste0(bm.mod@sp.name, '/proj_', proj.name, '/'), showWarnings = FALSE)
+  dir.create(file.path(bm.mod@dir.name, bm.mod@sp.name, "proj_", proj.name), showWarnings = FALSE)
   
   ## 3. Check new.env ---------------------------------------------------------
   .fun_testIfInherits("new.env", new.env, c("matrix", "data.frame", "Raster", "SpatRaster"))
@@ -651,8 +651,8 @@ BIOMOD_Projection <- function(bm.mod,
   }
   
   ## check that given models exist
-  files.check <- paste0(bm.mod@dir.name, "/", bm.mod@sp.name, "/models/",
-                        bm.mod@modeling.id, "/", models.chosen)
+  files.check <- file.path(bm.mod@dir.name, bm.mod@sp.name, "models",
+                        bm.mod@modeling.id, models.chosen)
   missing.files <- files.check[!file.exists(files.check)]
   if (length(missing.files) > 0) {
     stop("Some model projection files are missing : ", toString(missing.files)

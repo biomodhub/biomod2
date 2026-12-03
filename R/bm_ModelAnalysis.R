@@ -303,8 +303,8 @@ bm_ModelAnalysis <- function(bm.mod,
   }
   
   ## check that given models exist
-  files.check <- paste0(bm.mod@dir.name, "/", bm.mod@sp.name, "/models/",
-                        bm.mod@modeling.id, "/", models.chosen)
+  files.check <- file.path(bm.mod@dir.name, bm.mod@sp.name, "models",
+                        bm.mod@modeling.id, models.chosen)
   missing.files <- files.check[!file.exists(files.check)]
   if (length(missing.files) > 0) {
     stop("Some model projection files are missing : ", toString(missing.files)
