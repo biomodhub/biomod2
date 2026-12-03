@@ -139,8 +139,9 @@ bm_ModelAnalysis <- function(bm.mod,
   
   ## 1. Compute RESIDUALS -------------------------------------------------------------------------
   tab.pred <- get_predictions(bm.mod, full.name = models.chosen)
+  vec.obs <- get_formal_data(bm.mod, subinfo = "resp.var")
   tab.obs <- data.frame(points = 1:max(tab.pred$points),
-                        obs = get_formal_data(bm.mod, subinfo = "resp.var"))
+                        obs = c(rep(1, length(which(vec.obs == 1))), rep(0, max(tab.pred$points) - length(which(vec.obs == 1)))))
   
   if (bm.mod@data.type == "binary") {
     tab.pred$pred <- tab.pred$pred / 1000

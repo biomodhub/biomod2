@@ -18,6 +18,7 @@ vignette: >
 ##### Bugfix
 
 - 4.3-4-9 : 
+    + fix observation table in `bm_ModelAnalysis` when `BIOMOD.formated.data.PA`
     + fix paths in `BIOMOD_Projection` to always include _dir.name_
     + fix `set_new_dirname` function and generalize code for _models.out_, _ensemble.models.out_ and _projection.out_ objects
 - 4.3-4-8 : 
