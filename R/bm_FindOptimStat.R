@@ -452,6 +452,7 @@ bm_CalculateStatBin <- function(misc, metric.eval = 'TSS')
 {
   ## check contingency table
   misc <- .contingency_table_check(misc)
+  storage.mode(misc) <- "double" # Avoid integer overflow in products of marginal counts.
   
   ## calculate basic classification information -------------------------------
   hits <- misc['TRUE', '1'] ## true positives
